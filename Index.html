@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A'A CORP | Official System</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #050807;
+    color: #54ff9b;
+    font-family: monospace;
+}
+
+header {
+    text-align: center;
+    padding: 35px 15px;
+    border-bottom: 1px solid #246b45;
+    background: #080e0b;
+}
+
+header h1 {
+    letter-spacing: 7px;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #80aa91;
+    letter-spacing: 2px;
+}
+
+nav {
+    text-align: center;
+    padding: 15px;
+    border-bottom: 1px solid #246b45;
+}
+
+nav a {
+    color: #54ff9b;
+    margin: 10px;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: white;
+}
+
+section {
+    max-width: 750px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+h2 {
+    border-bottom: 1px solid #246b45;
+    padding-bottom: 10px;
+}
+
+.terminal {
+    background: #080b0d;
+    border: 1px solid #54ff9b;
+    padding: 18px;
+    border-radius: 6px;
+    box-shadow: 0 0 15px #164c30;
+}
+
+#output {
+    height: 270px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    line-height: 1.5;
+    color: #54ff9b;
+    margin-bottom: 15px;
+}
+
+input {
+    width: 72%;
+    padding: 11px;
+    background: #111;
+    border: 1px solid #54ff9b;
+    color: #54ff9b;
+    font-family: monospace;
+}
+
+button {
+    padding: 11px;
+    background: #54ff9b;
+    color: black;
+    border: none;
+    cursor: pointer;
+    font-family: monospace;
+}
+
+button:hover {
+    background: white;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid #246b45;
+    color: #668a75;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>A'A CORP</h1>
+    <p>ANIMATION ACCESSIBILITY CORPORATION</p>
+    <p>SYSTEM VERSION: 1.21</p>
+</header>
+
+<nav>
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#terminal">TERMINAL</a>
+</nav>
+
+<section id="home">
+    <h2>WELCOME</h2>
+    <p>
+        Welcome to A'A corp.
+        The official corporate information system.
+    </p>
+    <p>
+        Animation accessibility. Creation. Development.
+    </p>
+</section>
+
+<section id="about">
+    <h2>ABOUT A'A CORP</h2>
+    <p>
+        A corporation dedicated to the development
+        of animation accessibility and experimental
+        digital environments.
+    </p>
+    <p>
+        FOUNDER: DARREN BROWN
+    </p>
+</section>
+
+<section id="terminal">
+    <h2>INTERNAL COMPUTER TERMINAL</h2>
+
+    <div class="terminal">
+        <div id="output">WELCOME TO A'A CORP.
+SYSTEM VERSION: 1.21
+ENTER PASSWORD TO CONTINUE.</div>
+
+        <input
+            id="command"
+            placeholder="Enter password..."
+            autocomplete="off"
+        >
+
+        <button id="enter" onclick="runCommand()">
+            ENTER
+        </button>
+    </div>
+</section>
+
+<footer>
+    A'A CORP ©
+    <br><br>
+    INTERNAL SYSTEM // VERSION 1.21
+</footer>
+
+<script>
+
+const output = document.getElementById("output");
+const input = document.getElementById("command");
+const button = document.getElementById("enter");
+
+let stage = "password";
+let attempts = 0;
+let waitingForAccent = false;
+let userName = "";
+
+function print(text) {
+    output.textContent += "\n" + text;
+    output.scrollTop = output.scrollHeight;
+}
+
+function stopTerminal(message) {
+    print(message);
+    input.disabled = true;
+    button.disabled = true;
+    input.placeholder = "ACCESS TERMINATED";
+}
+
+function runCommand() {
+
+    const cmd = input.value.trim().toLowerCase();
+
+    if (!cmd) return;
+
+    print("> " + cmd);
+    input.value = "";
+
+    // PASSWORD SYSTEM
+
+    if (stage === "password") {
+
+        if (cmd === "cameras") {
+
+            print("ACCESS GRANTED.");
+            print("IDENTIFY YOURSELF.");
+
+            stage = "name";
+            input.placeholder = "Enter name...";
+
+        } else {
+
+            attempts++;
+            print("WRONG PASSWORD!");
+
+            if (attempts >= 3) {
+                stopTerminal("INTRUDER DETECTED!");
+            }
+        }
+
+        return;
+    }
+
+    // IDENTITY SYSTEM
+
+    if (stage === "name") {
+
+        if (cmd.includes("slanz") ||
+            cmd.includes("snalz")) {
+
+            stopTerminal("INTRUDER DETECTED!");
+            return;
+        }
+
+        userName = cmd;
+
+        if (userName === "darren") {
+            print("WELCOME BACK BOSS");
+        } else {
+            print("WELCOME BACK " +
+            userName.toUpperCase());
+        }
+
+        print("TYPE 'help' FOR COMMANDS.");
+
+        stage = "terminal";
+        input.placeholder = "Enter command...";
+
+        return;
+    }
+
+    // IDENTITY VERIFICATION
+
+    if (waitingForAccent) {
+
+        waitingForAccent = false;
+
+        if (cmd === "2520") {
+
+            print("Identified.");
+            print("The deeds are; We've invented a new computer card 'The BX71'");
+            print("Made to have the ability to conjure and rewrite the brain");
+            print("bundles of the detained experiments,");
+
+        } else {
+
+            print("IDENTITY UNCONFIRMED!");
+
+        }
+
+        return;
+    }
+
+    // COMMANDS
+
+    const commands = {
+
+        help:
+        "COMMANDS: status, darren, experiments, screech, keycard, secrets, deeds, urgent",
+
+        status:
+        "SYSTEM STATUS: OPERATIONAL\nUNKNOWN ANOMALY DETECTED.",
+
+        darren:
+        "DARREN BROWN\nSTATUS: DECEASED\nRECORD ACCESS: LIMITED",
+
+        experiments:
+        "EXPERIMENT ARCHIVE\n001: SLANZ\n002: SNALZ\nOTHER RECORDS: RESTRICTED",
+
+        screech:
+        "SCREECH INCIDENT\nSTATUS: UNRESOLVED\nREPAIR ATTEMPTS: FAILED",
+
+        keycard:
+        "KEYCARD IDENTIFICATION: 2520\nACCESS LEVEL: UNKNOWN",
+
+        secrets:
+        "ERROR: YOU ARE NOT AUTHORIZED TO VIEW THIS FILE."
+
+    };
+
+    // DEEDS
+
+    if (cmd === "deed" || cmd === "deeds") {
+
+        print("Access delayed, Need an accentuation of the identity");
+        print("Enter the identical code:");
+
+        waitingForAccent = true;
+
+        return;
+    }
+
+    // URGENT
+
+    if (cmd === "urgent" || cmd === "urgents") {
+
+        print("Nothing strange, The expert was sent and fixed the 'Screech',");
+        print("But it came back again somehow.");
+        print("Nothing is unusual now.");
+        print("The expert is trying to fix it.");
+
+        return;
+    }
+
+    // SHUTDOWN
+
+    if (cmd === "shutdown") {
+
+        stopTerminal("TERMINAL SHUTTING DOWN...");
+
+        return;
+    }
+
+    // A2 GLITCH
+
+    if (cmd === "2520") {
+
+        print("2520... 2520... 2520...");
+        print("WARNING: REPEATED SIGNAL DETECTED.");
+
+        return;
+    }
+
+    // UNKNOWN COMMAND
+
+    print(commands[cmd] || "UNKNOWN COMMAND.");
+}
+
+// ENTER KEY SUPPORT
+
+input.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+        runCommand();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
